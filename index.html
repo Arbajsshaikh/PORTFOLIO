@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Arbaj Shaikh — AI Architect</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#0b0b0d;
+  --bg2:#111114;
+  --card:#18181c;
+  --card2:#1e1e24;
+  --border:rgba(255,255,255,0.07);
+  --mint:#b8f5e6;
+  --mint2:#7decd0;
+  --blue:#4f8ef7;
+  --purple:#9b87f5;
+  --amber:#f5c542;
+  --red:#f26b5b;
+  --green:#34d399;
+  --text:#f0f0f2;
+  --t2:rgba(240,240,242,0.5);
+  --t3:rgba(240,240,242,0.22);
+}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;overflow-x:hidden;cursor:none;}
+
+/* cursor */
+#cur{position:fixed;width:10px;height:10px;background:var(--mint);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .12s;}
+#cur-ring{position:fixed;width:34px;height:34px;border:1.5px solid rgba(184,245,230,0.3);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .25s,height .25s,border-color .25s;}
+body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,0.02) 1px,transparent 1px);background-size:30px 30px;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:300;height:62px;padding:0 48px;display:flex;align-items:center;justify-content:space-between;background:rgba(11,11,13,0.88);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);}
+.logo{font-weight:800;font-size:1.05rem;letter-spacing:-.03em;color:var(--mint);}
+.nav-links{display:flex;gap:4px;}
+.nav-links a{padding:6px 13px;border-radius:8px;font-size:.78rem;font-weight:500;color:var(--t2);text-decoration:none;transition:all .2s;}
+.nav-links a:hover{background:rgba(255,255,255,0.05);color:var(--text);}
+.nav-cta{padding:7px 18px;background:var(--mint);color:#0b0b0d;border-radius:9px;font-size:.78rem;font-weight:700;text-decoration:none;transition:all .2s;cursor:none;}
+.nav-cta:hover{background:var(--mint2);transform:translateY(-1px);}
+
+/* ── HERO ── */
+#hero{min-height:100vh;padding:110px 48px 70px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;z-index:1;text-align:center;}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:100px;background:rgba(184,245,230,0.08);border:1px solid rgba(184,245,230,0.2);font-size:.7rem;font-weight:600;color:var(--mint);letter-spacing:.1em;text-transform:uppercase;margin-bottom:28px;}
+.pill-dot{width:6px;height:6px;background:var(--mint);border-radius:50%;animation:pdot 2s infinite;}
+@keyframes pdot{0%,100%{opacity:1;}50%{opacity:.3;}}
+h1{font-size:clamp(3.5rem,9vw,8rem);font-weight:900;line-height:.92;letter-spacing:-.05em;margin-bottom:24px;}
+h1 .n1{display:block;color:var(--text);}
+h1 .n2{display:block;background:linear-gradient(135deg,var(--mint),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-role{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--t2);letter-spacing:.14em;text-transform:uppercase;margin-bottom:20px;}
+.hero-desc{font-size:1rem;color:var(--t2);line-height:1.75;max-width:520px;margin:0 auto 44px;}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.btn-fill{padding:13px 28px;background:var(--mint);color:#0b0b0d;border-radius:12px;font-weight:700;font-size:.875rem;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all .25s;cursor:none;}
+.btn-fill:hover{background:var(--mint2);transform:translateY(-2px);box-shadow:0 8px 30px rgba(184,245,230,0.18);}
+.btn-ghost{padding:13px 28px;border:1px solid var(--border);color:var(--t2);border-radius:12px;font-weight:600;font-size:.875rem;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all .25s;cursor:none;}
+.btn-ghost:hover{border-color:rgba(184,245,230,0.25);color:var(--text);}
+.hero-stats{display:flex;gap:40px;margin-top:56px;justify-content:center;flex-wrap:wrap;}
+.hs{text-align:center;}
+.hs-num{font-size:2.2rem;font-weight:900;letter-spacing:-.04em;color:var(--mint);display:block;line-height:1;}
+.hs-lbl{font-size:.7rem;color:var(--t2);font-family:'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;margin-top:4px;}
+
+/* ── TINDER SECTION ── */
+.swipe-section{padding:80px 48px;position:relative;z-index:1;}
+.swipe-section.alt{background:var(--bg2);}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:48px;}
+.sec-eyebrow{font-family:'JetBrains Mono',monospace;font-size:.66rem;color:var(--mint);letter-spacing:.18em;text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:8px;}
+.sec-eyebrow::before{content:'';width:20px;height:1px;background:var(--mint);}
+.sec-title{font-size:clamp(1.6rem,3.5vw,2.6rem);font-weight:800;letter-spacing:-.04em;line-height:1.1;}
+.swipe-hint{font-family:'JetBrains Mono',monospace;font-size:.62rem;color:var(--t3);letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:8px;}
+.swipe-hint span{animation:hpulse 1.5s ease-in-out infinite;}
+@keyframes hpulse{0%,100%{transform:translateX(0);}50%{transform:translateX(4px);}}
+
+/* ── TINDER DECK WRAPPER ── */
+.tinder-wrap{
+  position:relative;
+  height:380px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.tinder-deck{
+  position:relative;
+  width:360px;
+  height:360px;
+}
+
+/* ── TINDER CARD BASE ── */
+.t-card{
+  position:absolute;
+  width:360px;
+  height:auto;
+  min-height:320px;
+  border-radius:24px;
+  border:1px solid rgba(255,255,255,0.08);
+  padding:28px;
+  box-shadow:0 20px 60px rgba(0,0,0,0.6), 0 4px 12px rgba(0,0,0,0.4);
+  cursor:grab;
+  user-select:none;
+  transform-origin:50% 110%;
+  transition:box-shadow .3s;
+  will-change:transform;
+  top:0;left:0;
+}
+.t-card:active{cursor:grabbing;}
+/* Stack peek — cards 2,3 behind */
+.t-card:nth-child(2){transform:translateY(12px) scale(0.96) rotate(1.5deg);z-index:2;}
+.t-card:nth-child(3){transform:translateY(22px) scale(0.92) rotate(-1.5deg);z-index:1;}
+.t-card:nth-child(n+4){transform:translateY(30px) scale(0.88);z-index:0;opacity:.4;}
+.t-card:first-child{z-index:5;}
+
+/* Swipe stamps */
+.stamp-like{
+  position:absolute;top:24px;left:24px;
+  padding:6px 16px;border:3px solid var(--mint);border-radius:8px;
+  color:var(--mint);font-weight:900;font-size:1.2rem;letter-spacing:.1em;
+  text-transform:uppercase;opacity:0;transform:rotate(-15deg);
+  transition:opacity .15s;pointer-events:none;
+}
+.stamp-nope{
+  position:absolute;top:24px;right:24px;
+  padding:6px 16px;border:3px solid var(--red);border-radius:8px;
+  color:var(--red);font-weight:900;font-size:1.2rem;letter-spacing:.1em;
+  text-transform:uppercase;opacity:0;transform:rotate(15deg);
+  transition:opacity .15s;pointer-events:none;
+}
+
+/* Swipe action buttons */
+.tinder-actions{
+  position:absolute;bottom:-56px;left:50%;transform:translateX(-50%);
+  display:flex;align-items:center;gap:16px;
+}
+.ta-btn{
+  width:44px;height:44px;border-radius:50%;border:1.5px solid var(--border);
+  background:var(--card);display:flex;align-items:center;justify-content:center;
+  cursor:none;font-size:1rem;transition:all .25s;
+}
+.ta-btn.left:hover{border-color:var(--red);background:rgba(242,107,91,0.1);color:var(--red);}
+.ta-btn.right:hover{border-color:var(--mint);background:rgba(184,245,230,0.1);color:var(--mint);}
+.ta-btn.reset{font-size:.8rem;}
+.ta-btn.reset:hover{border-color:var(--purple);color:var(--purple);}
+.tinder-counter{
+  font-family:'JetBrains Mono',monospace;font-size:.65rem;color:var(--t3);
+  text-align:center;margin-top:72px;
+}
+
+/* ── CARD THEMES ── */
+/* Experience cards */
+.ec{background:linear-gradient(145deg,#1a1a20,#16161c);}
+.ec .card-period{font-family:'JetBrains Mono',monospace;font-size:.62rem;color:var(--mint);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px;}
+.ec .card-company{font-size:1.3rem;font-weight:800;letter-spacing:-.03em;margin-bottom:4px;}
+.ec .card-role{font-size:.8rem;color:var(--mint);font-weight:600;margin-bottom:14px;}
+.ec .card-desc{font-size:.78rem;color:var(--t2);line-height:1.7;}
+.ec .chip-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;}
+.ec .echip{padding:4px 10px;border-radius:8px;font-size:.62rem;font-weight:700;background:rgba(184,245,230,0.08);border:1px solid rgba(184,245,230,0.15);color:var(--mint);}
+.ec .card-icon{font-size:1.8rem;margin-bottom:14px;}
+.ec .kpi-row{display:flex;gap:16px;margin-top:18px;}
+.ec .kpi{text-align:center;}
+.ec .kpi-num{font-size:1.4rem;font-weight:900;letter-spacing:-.04em;color:var(--text);}
+.ec .kpi-lbl{font-size:.58rem;color:var(--t2);font-family:'JetBrains Mono',monospace;}
+
+/* Mint light card (like reference) */
+.ec.mint-card{background:linear-gradient(145deg,#d4fdf0,#c0f9e4);color:#0a1a14;}
+.ec.mint-card .card-period{color:#0a9e72;}
+.ec.mint-card .card-company{color:#0a1a14;}
+.ec.mint-card .card-role{color:#0a9e72;}
+.ec.mint-card .card-desc{color:rgba(10,26,20,0.6);}
+.ec.mint-card .echip{background:rgba(0,0,0,0.07);border-color:rgba(0,0,0,0.1);color:#0a4a2a;}
+
+/* Education cards */
+.edc{background:linear-gradient(145deg,#1a1820,#16141e);}
+.edc .card-period{font-family:'JetBrains Mono',monospace;font-size:.62rem;color:var(--purple);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px;}
+.edc .card-company{font-size:1.3rem;font-weight:800;letter-spacing:-.03em;margin-bottom:4px;}
+.edc .card-role{font-size:.8rem;color:var(--purple);font-weight:600;margin-bottom:14px;}
+.edc .card-desc{font-size:.78rem;color:var(--t2);line-height:1.7;}
+.edc .chip-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;}
+.edc .echip{padding:4px 10px;border-radius:8px;font-size:.62rem;font-weight:700;background:rgba(155,135,245,0.08);border:1px solid rgba(155,135,245,0.2);color:var(--purple);}
+
+/* Project cards */
+.pc-card{background:linear-gradient(145deg,#1a1c20,#151820);}
+.pc-card .card-tag{display:inline-block;padding:3px 10px;border-radius:6px;font-size:.58rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px;}
+.pc-card .tag-mint{background:rgba(184,245,230,0.1);color:var(--mint);}
+.pc-card .tag-blue{background:rgba(79,142,247,0.1);color:var(--blue);}
+.pc-card .tag-purple{background:rgba(155,135,245,0.1);color:var(--purple);}
+.pc-card .tag-amber{background:rgba(245,197,66,0.1);color:var(--amber);}
+.pc-card .card-num{font-size:3rem;font-weight:900;letter-spacing:-.05em;color:rgba(255,255,255,0.05);line-height:1;margin-bottom:8px;}
+.pc-card .card-name{font-size:1.05rem;font-weight:700;letter-spacing:-.02em;margin-bottom:10px;line-height:1.3;}
+.pc-card .card-desc{font-size:.76rem;color:var(--t2);line-height:1.7;}
+.pc-card .card-tech{display:flex;flex-wrap:wrap;gap:5px;margin-top:14px;}
+.pc-card .tech-tag{padding:3px 8px;border-radius:6px;background:rgba(255,255,255,0.05);font-family:'JetBrains Mono',monospace;font-size:.57rem;color:var(--t3);}
+.pc-card .card-metric{margin-top:14px;padding:10px 14px;border-radius:10px;background:rgba(255,255,255,0.03);font-size:.75rem;color:var(--mint);font-weight:600;}
+
+/* Skills cards */
+.sk-card-t{background:linear-gradient(145deg,#1a1e1c,#141a18);}
+.sk-card-t .sk-icon-big{font-size:2.5rem;margin-bottom:14px;}
+.sk-card-t .card-name{font-size:1.2rem;font-weight:800;letter-spacing:-.03em;margin-bottom:10px;}
+.sk-card-t .card-desc{font-size:.78rem;color:var(--t2);line-height:1.75;}
+.sk-card-t .skill-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;}
+.sk-card-t .stag{padding:4px 11px;border-radius:8px;background:rgba(52,211,153,0.08);border:1px solid rgba(52,211,153,0.18);font-size:.65rem;font-weight:600;color:var(--green);}
+
+/* Impact cards */
+.imp-card{background:linear-gradient(145deg,#1c1a14,#1a1814);}
+.imp-card .card-big{font-size:3.5rem;font-weight:900;letter-spacing:-.05em;color:var(--amber);line-height:1;margin-bottom:8px;}
+.imp-card .card-lbl{font-size:.7rem;color:var(--t2);font-family:'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;}
+.imp-card .card-desc{font-size:.8rem;color:var(--t2);line-height:1.7;margin-top:12px;}
+.imp-card .imp-bar{margin-top:20px;}
+.imp-card .bar-track{height:6px;background:rgba(255,255,255,0.06);border-radius:4px;overflow:hidden;margin-top:6px;}
+.imp-card .bar-fill{height:6px;border-radius:4px;background:linear-gradient(90deg,var(--amber),var(--red));}
+.imp-card .bar-label{font-size:.62rem;color:var(--t2);display:flex;justify-content:space-between;}
+
+/* Contact cards */
+.ct-card{background:linear-gradient(145deg,#1a181e,#16141a);}
+
+/* Empty state */
+.deck-empty{
+  display:none;
+  flex-direction:column;align-items:center;justify-content:center;
+  width:360px;height:320px;
+  border:2px dashed rgba(255,255,255,0.08);border-radius:24px;
+  color:var(--t3);
+  font-size:.85rem;
+  gap:12px;
+}
+.deck-empty .emoji{font-size:2.5rem;}
+.deck-empty.show{display:flex;}
+
+/* CONTACT SECTION */
+#contact-sec{padding:80px 48px;position:relative;z-index:1;background:var(--bg2);}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;}
+.cl h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;letter-spacing:-.04em;margin-bottom:16px;line-height:1.15;}
+.cl h2 span{color:var(--mint);}
+.cl p{font-size:.93rem;color:var(--t2);line-height:1.75;margin-bottom:36px;}
+.clinks{display:flex;flex-direction:column;gap:10px;}
+.clink{display:flex;align-items:center;gap:14px;padding:16px 20px;background:var(--card);border:1px solid var(--border);border-radius:16px;text-decoration:none;color:var(--text);transition:all .25s;cursor:none;}
+.clink:hover{border-color:rgba(184,245,230,0.25);background:rgba(184,245,230,0.04);transform:translateX(6px);}
+.clink-ico{width:40px;height:40px;border-radius:10px;background:rgba(184,245,230,0.08);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.clink-lbl{font-size:.6rem;font-weight:600;color:var(--t2);letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:2px;}
+.clink-val{font-size:.85rem;font-weight:600;}
+.clink-arr{margin-left:auto;color:var(--t3);transition:all .25s;}
+.clink:hover .clink-arr{color:var(--mint);transform:translateX(3px);}
+
+/* Terminal */
+.term{background:#0e0e11;border:1px solid var(--border);border-radius:20px;overflow:hidden;font-family:'JetBrains Mono',monospace;}
+.tbar{padding:13px 18px;background:rgba(255,255,255,0.02);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:7px;}
+.tdots{display:flex;gap:6px;}
+.tdot{width:10px;height:10px;border-radius:50%;}
+.tdr{background:#ff5f57;}.tdy{background:#febc2e;}.tdg{background:#28c840;}
+.ttitle{flex:1;text-align:center;font-size:.6rem;color:var(--t3);}
+.tbody{padding:22px;min-height:280px;}
+.tline{display:block;font-size:.7rem;line-height:2.1;}
+.tp{color:#9b87f5;}.tc{color:var(--text);}.to{color:var(--t2);}.tk{color:var(--amber);}.tv{color:var(--mint);}
+.tcur{display:inline-block;width:7px;height:1em;background:var(--mint);vertical-align:middle;animation:tblink 1s step-end infinite;}
+@keyframes tblink{0%,100%{opacity:1;}50%{opacity:0;}}
+
+/* FOOTER */
+footer{position:relative;z-index:1;padding:28px 48px;background:var(--bg);border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.fl{font-family:'JetBrains Mono',monospace;font-size:.63rem;color:var(--t3);}
+.fr{font-size:.75rem;font-weight:600;color:var(--mint);}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease;}
+.reveal.vis{opacity:1;transform:translateY(0);}
+
+@media(max-width:900px){
+  nav{padding:0 20px;}
+  .nav-links{display:none;}
+  .swipe-section{padding:60px 20px;}
+  #contact-sec{padding:60px 20px;}
+  #hero{padding:100px 24px 60px;}
+  .tinder-deck,.t-card,.deck-empty{width:300px;}
+  .t-card:nth-child(2){transform:translateY(10px) scale(0.96) rotate(1deg);}
+  .t-card:nth-child(3){transform:translateY(18px) scale(0.92) rotate(-1deg);}
+  .sec-head{flex-direction:column;align-items:flex-start;gap:8px;}
+  .contact-grid{grid-template-columns:1fr;}
+  footer{flex-direction:column;gap:8px;padding:20px;}
+}
+</style>
+</head>
+<body>
+<div id="cur"></div>
+<div id="cur-ring"></div>
+
+<nav>
+  <div class="logo">arbaj.ai</div>
+  <div class="nav-links">
+    <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#impact">Impact</a>
+    <a href="#contact-sec">Contact</a>
+  </div>
+  <a href="mailto:arbajsofficial@gmail.com" class="nav-cta">Hire Me →</a>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="pill reveal"><span class="pill-dot"></span>Available for AI Architecture Roles</div>
+  <h1 class="reveal">
+    <span class="n1">Arbaj</span>
+    <span class="n2">Shaikh</span>
+  </h1>
+  <p class="hero-role reveal">AI Architect · GenAI Systems · LLM Infrastructure</p>
+  <p class="hero-desc reveal">5+ years designing scalable LLM systems, enterprise RAG architectures & multi-agent workflows. Swipe through my story below.</p>
+  <div class="hero-btns reveal">
+    <a href="#experience" class="btn-fill">Explore My Work ↓</a>
+    <a href="https://www.linkedin.com/in/arbaj-shaikh-744124250" target="_blank" class="btn-ghost">LinkedIn ↗</a>
+  </div>
+  <div class="hero-stats reveal">
+    <div class="hs"><span class="hs-num" data-count="5">0</span><span class="hs-lbl">Yrs Exp</span></div>
+    <div class="hs"><span class="hs-num" data-count="2300">0</span><span class="hs-lbl">Eng. Trained</span></div>
+    <div class="hs"><span class="hs-num" data-count="100">0</span><span class="hs-lbl">Projects</span></div>
+    <div class="hs"><span class="hs-num" data-count="45">0</span><span class="hs-lbl">% Efficiency</span></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     EXPERIENCE — Swipe Deck
+══════════════════════════════════════ -->
+<div class="swipe-section" id="experience">
+  <div class="sec-head reveal">
+    <div>
+      <div class="sec-eyebrow">Career Journey</div>
+      <div class="sec-title">Experience</div>
+    </div>
+    <div class="swipe-hint">Swipe left or right <span>→</span></div>
+  </div>
+  <div class="tinder-wrap reveal">
+    <div class="tinder-deck" id="exp-deck">
+
+      <!-- Card 1: RewiseED — Mint card (top, like reference) -->
+      <div class="t-card ec mint-card">
+        <div class="stamp-like">NEXT →</div><div class="stamp-nope">← BACK</div>
+        <div class="card-icon">🚀</div>
+        <div class="card-period">Oct 2025 – Present</div>
+        <div class="card-company">RewiseED</div>
+        <div class="card-role">AI Product Architect · Enterprise Platform Lead</div>
+        <div class="card-desc">Designed & launched an enterprise AI monetization platform. Enabled corporate trainers to deploy AI-powered learning ecosystems with 2–3x revenue growth.</div>
+        <div class="kpi-row">
+          <div class="kpi"><div class="kpi-num">3x</div><div class="kpi-lbl">Revenue</div></div>
+          <div class="kpi"><div class="kpi-num">LLM</div><div class="kpi-lbl">Powered</div></div>
+          <div class="kpi"><div class="kpi-num">Full</div><div class="kpi-lbl">Stack</div></div>
+        </div>
+        <div class="chip-row">
+          <span class="echip">AI Architecture</span>
+          <span class="echip">Multi-tenant</span>
+          <span class="echip">LLM Personalization</span>
+        </div>
+      </div>
+
+      <!-- Card 2: FSA -->
+      <div class="t-card ec">
+        <div class="stamp-like">NEXT →</div><div class="stamp-nope">← BACK</div>
+        <div class="card-icon">🎓</div>
+        <div class="card-period">Aug 2025 – Present</div>
+        <div class="card-company">FSA</div>
+        <div class="card-role">AI Project Trainer · Gen-AI Lead</div>
+        <div class="card-desc">Designed 30+ end-to-end AI projects spanning LLM systems, deep learning, and NLP. Built architectures achieving 90–96% accuracy. Accelerated engineer execution speed by 40%.</div>
+        <div class="kpi-row">
+          <div class="kpi"><div class="kpi-num">30+</div><div class="kpi-lbl">Projects</div></div>
+          <div class="kpi"><div class="kpi-num">96%</div><div class="kpi-lbl">Accuracy</div></div>
+          <div class="kpi"><div class="kpi-num">40%</div><div class="kpi-lbl">Faster</div></div>
+        </div>
+        <div class="chip-row">
+          <span class="echip">LLM Systems</span>
+          <span class="echip">NLP Automation</span>
+          <span class="echip">Deep Learning</span>
+        </div>
+      </div>
+
+      <!-- Card 3: Freelance -->
+      <div class="t-card ec">
+        <div class="stamp-like">NEXT →</div><div class="stamp-nope">← BACK</div>
+        <div class="card-icon">💼</div>
+        <div class="card-period">Jun 2024 – Present</div>
+        <div class="card-company">Freelance Consultant</div>
+        <div class="card-role">Enterprise AI Strategy Advisor</div>
+        <div class="card-desc">Collaborated with ExcelR, Amdocs, Infosys & KIIT. Delivered AI transformation programs improving reporting velocity 3x and reducing manual effort by 45%.</div>
+        <div class="kpi-row">
+          <div class="kpi"><div class="kpi-num">3x</div><div class="kpi-lbl">Speed</div></div>
+          <div class="kpi"><div class="kpi-num">45%</div><div class="kpi-lbl">Less Work</div></div>
+          <div class="kpi"><div class="kpi-num">4</div><div class="kpi-lbl">Enterprise</div></div>
+        </div>
+        <div class="chip-row">
+          <span class="echip">Amdocs</span>
+          <span class="echip">Infosys</span>
+          <span class="echip">ExcelR</span>
+          <span class="echip">KIIT</span>
+        </div>
+      </div>
+
+      <!-- Card 4: ITINFO -->
+      <div class="t-card ec">
+        <div class="stamp-like">NEXT →</div><div class="stamp-nope">← BACK</div>
+        <div class="card-icon">🤖</div>
+        <div class="card-period">Mar 2024 – Apr 2025</div>
+        <div class="card-company">ITINFO</div>
+        <div class="card-role">AI Project Trainer</div>
+        <div class="card-desc">Led structured AI mentorship programs. Built enterprise-ready LLM applications with Groq AI & OpenAI APIs. Improved deployment consistency by 35%.</div>
+        <div class="kpi-row">
+          <div class="kpi"><div class="kpi-num">30+</div><div class="kpi-lbl">Systems</div></div>
+          <div class="kpi"><div class="kpi-num">35%</div><div class="kpi-lbl">Consistency</div></div>
+        </div>
+        <div class="chip-row">
+          <span class="echip">Groq AI</span>
+          <span class="echip">OpenAI API</span>
+          <span class="echip">Mentorship</span>
+        </div>
+      </div>
+
+      <!-- Card 5: Genericart -->
+      <div class="t-card ec">
+        <div class="stamp-like">NEXT →</div><div class="stamp-nope">← BACK</div>
+        <div class="card-icon">📊</div>
+        <div class="card-period">Oct 2023 – Mar 2024</div>
+        <div class="card-company">Genericart Medicines</div>
+        <div class="card-role">Data Scientist – Demand & Supply</div>
+        <div class="card-desc">Developed regional demand-supply forecasting algorithms. Improved sales by 18% in underperforming regions and reduced stockouts by 26% using time-series forecasting.</div>
+        <div class="kpi-row">
+          <div class="kpi"><div class="kpi-num">+18%</div><div class="kpi-lbl">Sales</div></div>
+          <div class="kpi"><div class="kpi-num">-26%</div><div class="kpi-lbl">Stockouts</div></div>
+        </div>
+        <div class="chip-row">
+          <span class="echip">Time-Series</span>
+          <span class="echip">LSTM</span>
+          <span class="echip">Clustering</span>
+        </div>
+      </div>
+
+      <!-- Card 6: GFIPL -->
+      <div class="t-card ec">
+        <div class="stamp-like">NEXT →</div><div class="stamp-nope">← BACK</div>
+        <div class="card-icon">🏭</div>
+        <div class="card-period">Jun 2022 – Aug 2023</div>
+        <div class="card-company">Ghodawat Foods Int'l</div>
+        <div class="card-role">Junior Data Scientist – Regional Analytics</div>
+        <div class="card-desc">Designed regional sales forecasting & supply allocation models supporting multi-state distribution. Increased revenue by 15%, automated dashboards cutting review time by 60%.</div>
+        <div class="kpi-row">
+          <div class="kpi"><div class="kpi-num">+15%</div><div class="kpi-lbl">Revenue</div></div>
+          <div class="kpi"><div class="kpi-num">-60%</div><div class="kpi-lbl">Review Time</div></div>
+        </div>
+        <div class="chip-row">
+          <span class="echip">Forecasting</span>
+          <span class="echip">Power BI</span>
+          <span class="echip">Multi-state</span>
+        </div>
+      </div>
+
+      <div class="deck-empty" id="exp-empty"><div class="emoji">✅</div><div>All cards viewed!</div><button class="ta-btn reset" onclick="resetDeck('exp-deck','exp-empty','exp-count')">↺ Restart</button></div>
+    </div>
+    <div class="tinder-actions">
+      <button class="ta-btn left" onclick="swipeCard('exp-deck','exp-empty','exp-count','left')" title="Previous">←</button>
+      <button class="ta-btn reset" onclick="resetDeck('exp-deck','exp-empty','exp-count')" title="Reset">↺</button>
+      <button class="ta-btn right" onclick="swipeCard('exp-deck','exp-empty','exp-count','right')" title="Next">→</button>
+    </div>
+    <div class="tinder-counter" id="exp-count"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     EDUCATION — Swipe Deck
+══════════════════════════════════════ -->
+<div class="swipe-section alt" id="education">
+  <div class="sec-head reveal">
+    <div>
+      <div class="sec-eyebrow">Academic Background</div>
+      <div class="sec-title">Education</div>
+    </div>
+    <div class="swipe-hint">Swipe left or right <span>→</span></div>
+  </div>
+  <div class="tinder-wrap reveal">
+    <div class="tinder-deck" id="edu-deck">
+
+      <div class="t-card edc">
+        <div class="stamp-like">NEXT →</div><div class="stamp-nope">← BACK</div>
+        <div class="card-icon" style="font-size:2rem;margin-bottom:12px;">🎓</div>
+        <div class="card-period">2021 – 2022</div>
+        <div class="card-company">Simplilearn, Bengaluru</div>
+        <div class="card-role">Master's Program in Data Science</div>
+        <div class="card-desc">Achieved 3.86/4.0 GPA. Comprehensive curriculum covering Data Science, Generative AI, NLP, Machine Learning, Azure, Deep Learning, SQL, Power BI, Tableau, and Agentic AI.</div>
+        <div class="chip-row" style="margin-top:16px;">
+          <span class="echip" style="background:rgba(155,135,245,0.08);border-color:rgba(155,135,245,0.2);color:var(--purple);">3.86 / 4.0 GPA</span>
+          <span class="echip" style="background:rgba(155,135,245,0.08);border-color:rgba(155,135,245,0.2);color:var(--purple);">MSc Data Science</span>
+          <span class="echip" style="background:rgba(155,135,245,0.08);border-color:rgba(155,135,245,0.2);color:var(--purple);">GenAI Specialization</span>
+        </div>
+      </div>
+
+      <div class="t-card edc">
+        <div class="stamp-like">NEXT →</div><div class="stamp-nope">← BACK</div>
+        <div class="card-icon" style="font-size:2rem;margin-bottom:12px;">🌱</div>
+        <div class="card-period">2018 – 2022</div>
+        <div class="card-company">Mahatma Phule K.V., Rahuri</div>
+        <div class="card-role">BTech in Agriculture Engineering</div>
+        <div class="card-desc">Graduated with 8.2/10 CGPA. College Topper. Applied data-driven approaches to agricultural problems — the foundation for my systems thinking in AI.</div>
+        <div class="chip-row" style="margin-top:16px;">
+          <span class="echip" style="background:rgba(155,135,245,0.08);border-color:rgba(155,135,245,0.2);color:var(--purple);">8.2 / 10 CGPA</span>
+          <span class="echip" style="background:rgba(155,135,245,0.08);border-color:rgba(155,135,245,0.2);color:var(--purple);">🏆 College Topper</span>
+        </div>
+      </div>
+
+      <div class="t-card edc">
+        <div class="stamp-like">NEXT →</div><div class="stamp-nope">← BACK</div>
+        <div class="card-icon" style="font-size:2rem;margin-bottom:12px;">🏆</div>
+        <div class="card-period">Achievements</div>
+        <div class="card-company">Awards & Recognition</div>
+        <div class="card-role">Academic & Professional Honours</div>
+        <div class="card-desc">District-Level Elocution Competition Winner · District-Level Science Exhibition Winner · National Internship Honour at NRFMTTI (Indian Institute of Training & Testing, Haryana).</div>
+        <div class="chip-row" style="margin-top:16px;">
+          <span class="echip" style="background:rgba(155,135,245,0.08);border-color:rgba(155,135,245,0.2);color:var(--purple);">🥇 District Elocution</span>
+          <span class="echip" style="background:rgba(155,135,245,0.08);border-color:rgba(155,135,245,0.2);color:var(--purple);">🔬 Science Expo</span>
+          <span class="echip" style="background:rgba(155,135,245,0.08);border-color:rgba(155,135,245,0.2);color:var(--purple);">🎖️ NRFMTTI</span>
+        </div>
+      </div>
+
+      <div class="t-card edc">
+        <div class="stamp-like">NEXT →</div><div class="stamp-nope">← BACK</div>
+        <div class="card-icon" style="font-size:2rem;margin-bottom:12px;">📚</div>
+        <div class="card-period">Continuous Learning</div>
+        <div class="card-company">Certifications & Courses</div>
+        <div class="card-role">AI & Data Science Specializations</div>
+        <div class="card-desc">Completed specialized courses across the full AI stack — from foundational ML to cutting-edge Agentic AI systems and enterprise cloud deployments.</div>
+        <div class="chip-row" style="margin-top:16px;">
+          <span class="echip" style="background:rgba(155,135,245,0.08);border-color:rgba(155,135,245,0.2);color:var(--purple);">Azure</span>
+          <span class="echip" style="background:rgba(155,135,245,0.08);border-color:rgba(155,135,245,0.2);color:var(--purple);">Agentic AI</span>
+          <span class="echip" style="background:rgba(155,135,245,0.08);border-color:rgba(155,135,245,0.2);color:var(--purple);">Deep Learning</span>
+          <span class="echip" style="background:rgba(155,135,245,0.08);border-color:rgba(155,135,245,0.2);color:var(--purple);">NLP</span>
+          <span class="echip" style="background:rgba(155,135,245,0.08);border-color:rgba(155,135,245,0.2);color:var(--purple);">Power BI</span>
+        </div>
+      </div>
+
+      <div class="deck-empty" id="edu-empty"><div class="emoji">✅</div><div>All cards viewed!</div><button class="ta-btn reset" onclick="resetDeck('edu-deck','edu-empty','edu-count')">↺ Restart</button></div>
+    </div>
+    <div class="tinder-actions">
+      <button class="ta-btn left" onclick="swipeCard('edu-deck','edu-empty','edu-count','left')">←</button>
+      <button class="ta-btn reset" onclick="resetDeck('edu-deck','edu-empty','edu-count')">↺</button>
+      <button class="ta-btn right" onclick="swipeCard('edu-deck','edu-empty','edu-count','right')">→</button>
+    </div>
+    <div class="tinder-counter" id="edu-count"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     PROJECTS — Swipe Deck
+══════════════════════════════════════ -->
+<div class="swipe-section" id="projects">
+  <div class="sec-head reveal">
+    <div>
+      <div class="sec-eyebrow">Built & Shipped</div>
+      <div class="sec-title">Projects</div>
+    </div>
+    <div class="swipe-hint">Swipe left or right <span>→</span></div>
+  </div>
+  <div class="tinder-wrap reveal">
+    <div class="tinder-deck" id="proj-deck">
+
+      <div class="t-card pc-card">
+        <div class="stamp-like">NEXT →</div><div class="stamp-nope">← BACK</div>
+        <div class="card-num">01</div>
+        <div class="card-tag tag-mint">Enterprise AI</div>
+        <div class="card-name">RewiseED — AI Monetization Platform</div>
+        <div class="card-desc">Revenue-focused enterprise platform enabling corporate trainers to launch AI-powered ecosystems with LLM personalization & subscription monetization.</div>
+        <div class="card-metric">📈 3x trainer revenue growth · Multi-tenant infrastructure</div>
+        <div class="card-tech"><span class="tech-tag">Python</span><span class="tech-tag">Flask</span><span class="tech-tag">React</span><span class="tech-tag">LLM</span><span class="tech-tag">Vector DB</span><span class="tech-tag">Cloud</span></div>
+      </div>
+
+      <div class="t-card pc-card">
+        <div class="stamp-like">NEXT →</div><div class="stamp-nope">← BACK</div>
+        <div class="card-num">02</div>
+        <div class="card-tag tag-blue">Finance AI</div>
+        <div class="card-name">LLM Invoice Intelligence Tracker</div>
+        <div class="card-desc">Multimodal LLM system using Gemini Pro Vision to automate finance document processing with embedding-based retrieval and semantic search.</div>
+        <div class="card-metric">⚡ 30% reduction in manual processing effort</div>
+        <div class="card-tech"><span class="tech-tag">Gemini Pro Vision</span><span class="tech-tag">LangChain</span><span class="tech-tag">DataStax</span><span class="tech-tag">HuggingFace</span></div>
+      </div>
+
+      <div class="t-card pc-card">
+        <div class="stamp-like">NEXT →</div><div class="stamp-nope">← BACK</div>
+        <div class="card-num">03</div>
+        <div class="card-tag tag-purple">Healthcare AI</div>
+        <div class="card-name">Breast Cancer Risk Prediction</div>
+        <div class="card-desc">Advanced medical imaging pipeline using CNNs and ResNet transfer learning for early clinical detection. Automated mammogram classification workflow.</div>
+        <div class="card-metric">🎯 95% accuracy · +20% precision · +15% recall</div>
+        <div class="card-tech"><span class="tech-tag">TensorFlow</span><span class="tech-tag">ResNet</span><span class="tech-tag">CNN</span><span class="tech-tag">Transfer Learning</span><span class="tech-tag">Augmentation</span></div>
+      </div>
+
+      <div class="t-card pc-card">
+        <div class="stamp-like">NEXT →</div><div class="stamp-nope">← BACK</div>
+        <div class="card-num">04</div>
+        <div class="card-tag tag-amber">Supply Chain</div>
+        <div class="card-name">Predictive Inventory Intelligence</div>
+        <div class="card-desc">ML-driven supply-chain optimization impacting 2000+ franchise outlets through intelligent stock forecasting with demand modeling and clustering strategies.</div>
+        <div class="card-metric">🏭 2000+ franchise outlets impacted at enterprise scale</div>
+        <div class="card-tech"><span class="tech-tag">Python</span><span class="tech-tag">LSTM</span><span class="tech-tag">Neural Network</span><span class="tech-tag">Clustering</span><span class="tech-tag">Statistics</span></div>
+      </div>
+
+      <div class="t-card pc-card">
+        <div class="stamp-like">NEXT →</div><div class="stamp-nope">← BACK</div>
+        <div class="card-num">05</div>
+        <div class="card-tag tag-mint">NLP</div>
+        <div class="card-name">Pharmaceutical Procurement NLP Engine</div>
+        <div class="card-desc">NLP-based procurement intelligence achieving 93% matching accuracy. Automated price analysis across 18+ manufacturers, reducing manual validation effort.</div>
+        <div class="card-metric">🔍 93% matching accuracy · 18+ manufacturers automated</div>
+        <div class="card-tech"><span class="tech-tag">NLP</span><span class="tech-tag">NLTK</span><span class="tech-tag">Python</span><span class="tech-tag">Power BI</span><span class="tech-tag">Statistical Analysis</span></div>
+      </div>
+
+      <div class="t-card pc-card">
+        <div class="stamp-like">NEXT →</div><div class="stamp-nope">← BACK</div>
+        <div class="card-num">06</div>
+        <div class="card-tag tag-blue">Android · IoT</div>
+        <div class="card-name">WakeMeUp — Smart Context Alarm</div>
+        <div class="card-desc">Intelligent Android app combining geo-fencing, sensor fusion, and background services to automate alarm triggering based on real-world context with gesture interactions.</div>
+        <div class="card-metric">📱 30% improved user response efficiency</div>
+        <div class="card-tech"><span class="tech-tag">Kotlin</span><span class="tech-tag">Android SDK</span><span class="tech-tag">Location APIs</span><span class="tech-tag">Sensors</span><span class="tech-tag">Background Services</span></div>
+      </div>
+
+      <div class="deck-empty" id="proj-empty"><div class="emoji">✅</div><div>All cards viewed!</div><button class="ta-btn reset" onclick="resetDeck('proj-deck','proj-empty','proj-count')">↺ Restart</button></div>
+    </div>
+    <div class="tinder-actions">
+      <button class="ta-btn left" onclick="swipeCard('proj-deck','proj-empty','proj-count','left')">←</button>
+      <button class="ta-btn reset" onclick="resetDeck('proj-deck','proj-empty','proj-count')">↺</button>
+      <button class="ta-btn right" onclick="swipeCard('proj-deck','proj-empty','proj-count','right')">→</button>
+    </div>
+    <div class="tinder-counter" id="proj-count"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     SKILLS — Swipe Deck
+══════════════════════════════════════ -->
+<div class="swipe-section alt" id="skills">
+  <div class="sec-head reveal">
+    <div>
+      <div class="sec-eyebrow">Toolkit & Capabilities</div>
+      <div class="sec-title">Skills</div>
+    </div>
+    <div class="swipe-hint">Swipe left or right <span>→</span></div>
+  </div>
+  <div class="tinder-wrap reveal">
+    <div class="tinder-deck" id="skill-deck">
+
+      <div class="t-card sk-card-t">
+        <div class="stamp-like">NEXT →</div><div class="stamp-nope">← BACK</div>
+        <div class="sk-icon-big">🧠</div>
+        <div class="card-name">GenAI & Agentic Systems</div>
+        <div class="card-desc">End-to-end autonomous AI pipelines, multi-agent orchestration, context window design, and production LLM systems with advanced prompt engineering strategies.</div>
+        <div class="skill-tags"><span class="stag">LangChain</span><span class="stag">AutoGen</span><span class="stag">PromptFlow</span><span class="stag">Whisper AI</span><span class="stag">Multi-Agent</span><span class="stag">Prompt Engineering</span></div>
+      </div>
+
+      <div class="t-card sk-card-t">
+        <div class="stamp-like">NEXT →</div><div class="stamp-nope">← BACK</div>
+        <div class="sk-icon-big">🔍</div>
+        <div class="card-name">RAG & LLM Infrastructure</div>
+        <div class="card-desc">Custom RAG architectures with semantic search, vector databases, retrieval pipeline optimization, and context-aware document intelligence at enterprise scale.</div>
+        <div class="skill-tags"><span class="stag">Vector DB</span><span class="stag">Embeddings</span><span class="stag">Pinecone</span><span class="stag">DataStax</span><span class="stag">Semantic Search</span></div>
+      </div>
+
+      <div class="t-card sk-card-t">
+        <div class="stamp-like">NEXT →</div><div class="stamp-nope">← BACK</div>
+        <div class="sk-icon-big">☁️</div>
+        <div class="card-name">Cloud-Native AI (Azure)</div>
+        <div class="card-desc">Enterprise AI deployments on Azure OpenAI, Databricks, and Azure AI Search — designed for governance, scalability, and production reliability with full MLOps support.</div>
+        <div class="skill-tags"><span class="stag">Azure OpenAI</span><span class="stag">Databricks</span><span class="stag">AI Studio</span><span class="stag">Azure AI Search</span><span class="stag">HuggingFace</span></div>
+      </div>
+
+      <div class="t-card sk-card-t">
+        <div class="stamp-like">NEXT →</div><div class="stamp-nope">← BACK</div>
+        <div class="sk-icon-big">📊</div>
+        <div class="card-name">Deep Learning & ML</div>
+        <div class="card-desc">CNNs, RNNs, LSTMs, ResNet transfer learning, ensemble models — delivering 90–96% production accuracy across healthcare, finance, and supply chain datasets.</div>
+        <div class="skill-tags"><span class="stag">TensorFlow</span><span class="stag">PyTorch</span><span class="stag">ResNet</span><span class="stag">LSTM</span><span class="stag">CNN</span><span class="stag">Scikit-learn</span></div>
+      </div>
+
+      <div class="t-card sk-card-t">
+        <div class="stamp-like">NEXT →</div><div class="stamp-nope">← BACK</div>
+        <div class="sk-icon-big">🏗️</div>
+        <div class="card-name">AI Product Engineering</div>
+        <div class="card-desc">Full-stack AI product lifecycle — architecture to deployment. React frontends, Flask/Python backends, cloud infrastructure, and analytics dashboards from scratch.</div>
+        <div class="skill-tags"><span class="stag">React</span><span class="stag">Flask</span><span class="stag">Python</span><span class="stag">SQL</span><span class="stag">Android SDK</span><span class="stag">Kotlin</span></div>
+      </div>
+
+      <div class="t-card sk-card-t">
+        <div class="stamp-like">NEXT →</div><div class="stamp-nope">← BACK</div>
+        <div class="sk-icon-big">📈</div>
+        <div class="card-name">Data Science & BI</div>
+        <div class="card-desc">Forecasting systems, demand-supply optimization, BI dashboards, and decision intelligence across healthcare, finance, and supply chain domains.</div>
+        <div class="skill-tags"><span class="stag">Power BI</span><span class="stag">Tableau</span><span class="stag">Pandas</span><span class="stag">NumPy</span><span class="stag">SQL</span><span class="stag">Excel</span></div>
+      </div>
+
+      <div class="deck-empty" id="skill-empty"><div class="emoji">✅</div><div>All skills reviewed!</div><button class="ta-btn reset" onclick="resetDeck('skill-deck','skill-empty','skill-count')">↺ Restart</button></div>
+    </div>
+    <div class="tinder-actions">
+      <button class="ta-btn left" onclick="swipeCard('skill-deck','skill-empty','skill-count','left')">←</button>
+      <button class="ta-btn reset" onclick="resetDeck('skill-deck','skill-empty','skill-count')">↺</button>
+      <button class="ta-btn right" onclick="swipeCard('skill-deck','skill-empty','skill-count','right')">→</button>
+    </div>
+    <div class="tinder-counter" id="skill-count"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     IMPACT — Swipe Deck
+══════════════════════════════════════ -->
+<div class="swipe-section" id="impact">
+  <div class="sec-head reveal">
+    <div>
+      <div class="sec-eyebrow">By The Numbers</div>
+      <div class="sec-title">Impact</div>
+    </div>
+    <div class="swipe-hint">Swipe left or right <span>→</span></div>
+  </div>
+  <div class="tinder-wrap reveal">
+    <div class="tinder-deck" id="imp-deck">
+
+      <div class="t-card imp-card">
+        <div class="stamp-like">NEXT →</div><div class="stamp-nope">← BACK</div>
+        <div class="card-lbl">Engineers Trained</div>
+        <div class="card-big">2,300<span style="font-size:2rem;">+</span></div>
+        <div class="card-desc">Trained and mentored engineers across 20+ edtech organizations in AI, Data Science, LLM Systems, and Deep Learning — building the next generation of AI builders.</div>
+        <div class="imp-bar">
+          <div class="bar-label"><span>Coverage</span><span>92%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:92%;"></div></div>
+        </div>
+      </div>
+
+      <div class="t-card imp-card">
+        <div class="stamp-like">NEXT →</div><div class="stamp-nope">← BACK</div>
+        <div class="card-lbl">AI Projects Led</div>
+        <div class="card-big">100<span style="font-size:2rem;">+</span></div>
+        <div class="card-desc">Guided development of 100+ production-grade AI projects spanning LLM applications, NLP systems, deep learning pipelines, and enterprise automation platforms.</div>
+        <div class="imp-bar">
+          <div class="bar-label"><span>Delivery Rate</span><span>96%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:96%;"></div></div>
+        </div>
+      </div>
+
+      <div class="t-card imp-card">
+        <div class="stamp-like">NEXT →</div><div class="stamp-nope">← BACK</div>
+        <div class="card-lbl">Efficiency Improvement</div>
+        <div class="card-big">45<span style="font-size:2rem;color:var(--red);">%</span></div>
+        <div class="card-desc">Average operational efficiency gain delivered to enterprise clients including Amdocs, Infosys, ExcelR, and KIIT through AI transformation programs.</div>
+        <div class="imp-bar">
+          <div class="bar-label"><span>vs Industry Avg</span><span>3x Better</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:75%;"></div></div>
+        </div>
+      </div>
+
+      <div class="t-card imp-card">
+        <div class="stamp-like">NEXT →</div><div class="stamp-nope">← BACK</div>
+        <div class="card-lbl">Franchise Outlets Impacted</div>
+        <div class="card-big">2,000<span style="font-size:2rem;">+</span></div>
+        <div class="card-desc">Architected AI inventory optimization systems impacting 2000+ franchise outlets of Genericart Medicines — driving measurable automation and governance transformation.</div>
+        <div class="imp-bar">
+          <div class="bar-label"><span>Stockout Reduction</span><span>26%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:60%;"></div></div>
+        </div>
+      </div>
+
+      <div class="t-card imp-card">
+        <div class="stamp-like">NEXT →</div><div class="stamp-nope">← BACK</div>
+        <div class="card-lbl">Revenue Scalability</div>
+        <div class="card-big">3<span style="font-size:2rem;">x</span></div>
+        <div class="card-desc">Enabled corporate trainers on RewiseED to achieve 3x monetization growth through AI-driven personalization engines, subscription automation, and intelligent learning paths.</div>
+        <div class="imp-bar">
+          <div class="bar-label"><span>Growth vs Baseline</span><span>300%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:100%;"></div></div>
+        </div>
+      </div>
+
+      <div class="t-card imp-card">
+        <div class="stamp-like">NEXT →</div><div class="stamp-nope">← BACK</div>
+        <div class="card-lbl">Avg. Model Accuracy</div>
+        <div class="card-big">96<span style="font-size:2rem;">%</span></div>
+        <div class="card-desc">Production AI systems achieving 90–96% model performance across real-world business datasets spanning healthcare imaging, pharma NLP, and supply chain forecasting.</div>
+        <div class="imp-bar">
+          <div class="bar-label"><span>Benchmark Score</span><span>Top 5%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:88%;"></div></div>
+        </div>
+      </div>
+
+      <div class="deck-empty" id="imp-empty"><div class="emoji">✅</div><div>All stats reviewed!</div><button class="ta-btn reset" onclick="resetDeck('imp-deck','imp-empty','imp-count')">↺ Restart</button></div>
+    </div>
+    <div class="tinder-actions">
+      <button class="ta-btn left" onclick="swipeCard('imp-deck','imp-empty','imp-count','left')">←</button>
+      <button class="ta-btn reset" onclick="resetDeck('imp-deck','imp-empty','imp-count')">↺</button>
+      <button class="ta-btn right" onclick="swipeCard('imp-deck','imp-empty','imp-count','right')">→</button>
+    </div>
+    <div class="tinder-counter" id="imp-count"></div>
+  </div>
+</div>
+
+<!-- ── CONTACT ── -->
+<section id="contact-sec">
+  <div class="sec-head reveal">
+    <div>
+      <div class="sec-eyebrow">Get In Touch</div>
+      <div class="sec-title">Contact</div>
+    </div>
+  </div>
+  <div class="contact-grid reveal">
+    <div class="cl">
+      <h2>Ready to build something <span>extraordinary?</span></h2>
+      <p>Whether you need an AI architect for your next LLM system, a strategic AI transformation partner, or an expert to upskill your engineering team — let's connect.</p>
+      <div class="clinks">
+        <a href="mailto:arbajsofficial@gmail.com" class="clink"><div class="clink-ico">✉️</div><div><span class="clink-lbl">Email</span><span class="clink-val">arbajsofficial@gmail.com</span></div><span class="clink-arr">→</span></a>
+        <a href="tel:+917058988589" class="clink"><div class="clink-ico">📞</div><div><span class="clink-lbl">Phone</span><span class="clink-val">+91 7058988589</span></div><span class="clink-arr">→</span></a>
+        <a href="https://www.linkedin.com/in/arbaj-shaikh-744124250" target="_blank" class="clink"><div class="clink-ico">💼</div><div><span class="clink-lbl">LinkedIn</span><span class="clink-val">arbaj-shaikh-744124250</span></div><span class="clink-arr">→</span></a>
+        <a href="https://github.com/Arbajsshaikh" target="_blank" class="clink"><div class="clink-ico">🐙</div><div><span class="clink-lbl">GitHub</span><span class="clink-val">Arbajsshaikh</span></div><span class="clink-arr">→</span></a>
+      </div>
+    </div>
+    <div>
+      <div class="term">
+        <div class="tbar"><div class="tdots"><div class="tdot tdr"></div><div class="tdot tdy"></div><div class="tdot tdg"></div></div><div class="ttitle">arbaj@ai-architect ~ terminal</div></div>
+        <div class="tbody" id="termOut"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fl">© 2025 Arbaj Shaikh · Hyderabad, India · AI Architect</div>
+  <div class="fr">Open for AI Architecture Engagements →</div>
+</footer>
+
+<script>
+// ─── Cursor ───
+const cur=document.getElementById('cur'),ring=document.getElementById('cur-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function ar(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(ar);})();
+document.querySelectorAll('a,button,.t-card,.clink').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.transform='translate(-50%,-50%) scale(2.2)';ring.style.width='48px';ring.style.height='48px';ring.style.borderColor='rgba(184,245,230,0.6)';});
+  el.addEventListener('mouseleave',()=>{cur.style.transform='translate(-50%,-50%) scale(1)';ring.style.width='34px';ring.style.height='34px';ring.style.borderColor='rgba(184,245,230,0.3)';});
+});
+
+// ─── Reveal ───
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('vis'),i*80);});
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(r=>obs.observe(r));
+
+// ─── Counter ───
+function countUp(el,t){
+  const dur=1800;let s=null;
+  const step=ts=>{if(!s)s=ts;const p=Math.min((ts-s)/dur,1),ease=1-Math.pow(1-p,4),v=Math.floor(ease*t);
+    el.textContent=v>=1000?v.toLocaleString():v;if(p<1)requestAnimationFrame(step);else el.textContent=t>=1000?t.toLocaleString():t;};
+  requestAnimationFrame(step);
+}
+const co=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){countUp(e.target,+e.target.dataset.count);co.unobserve(e.target);}});},{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(el=>co.observe(el));
+
+// ─── TINDER SWIPE ENGINE ───
+function initDeck(deckId, emptyId, counterId) {
+  const deck = document.getElementById(deckId);
+  const empty = document.getElementById(emptyId);
+  const counter = document.getElementById(counterId);
+  const allCards = Array.from(deck.querySelectorAll('.t-card'));
+  let cards = [...allCards]; // active cards (top = last element = DOM first child)
+
+  function updateCounter() {
+    const remaining = deck.querySelectorAll('.t-card:not(.gone)').length;
+    const total = allCards.length;
+    counter.textContent = `${total - remaining + 1} / ${total}`;
+    if (remaining === 0) {
+      empty.classList.add('show');
+      counter.textContent = `${total} / ${total} — all done!`;
+    }
+  }
+
+  function repositionStack() {
+    const visible = Array.from(deck.querySelectorAll('.t-card:not(.gone)'));
+    visible.forEach((card, i) => {
+      card.style.transition = 'transform 0.4s cubic-bezier(0.34,1.1,0.64,1), opacity 0.3s ease';
+      if (i === 0) {
+        card.style.transform = 'translateY(0) scale(1) rotate(0deg)';
+        card.style.zIndex = 10;
+        card.style.opacity = '1';
+      } else if (i === 1) {
+        card.style.transform = 'translateY(12px) scale(0.96) rotate(1.5deg)';
+        card.style.zIndex = 9;
+        card.style.opacity = '0.88';
+      } else if (i === 2) {
+        card.style.transform = 'translateY(22px) scale(0.92) rotate(-1.5deg)';
+        card.style.zIndex = 8;
+        card.style.opacity = '0.7';
+      } else {
+        card.style.transform = 'translateY(30px) scale(0.88)';
+        card.style.zIndex = 7 - i;
+        card.style.opacity = '0.4';
+      }
+    });
+  }
+
+  // Programmatic swipe
+  window['swipeCard'] = window['swipeCard'] || function(){};
+  // We'll override per deck via the global function below
+
+  // Touch & mouse drag on top card
+  function bindDrag(card) {
+    let startX, startY, isDragging = false;
+    let currentX = 0, currentY = 0;
+
+    function onStart(e) {
+      if (card.classList.contains('gone')) return;
+      isDragging = true;
+      const pt = e.touches ? e.touches[0] : e;
+      startX = pt.clientX; startY = pt.clientY;
+      card.style.transition = 'none';
+      card.style.cursor = 'grabbing';
+    }
+
+    function onMove(e) {
+      if (!isDragging) return;
+      const pt = e.touches ? e.touches[0] : e;
+      currentX = pt.clientX - startX;
+      currentY = pt.clientY - startY;
+      const rotate = currentX * 0.08;
+      card.style.transform = `translateX(${currentX}px) translateY(${currentY * 0.3}px) rotate(${rotate}deg)`;
+
+      // Show stamps
+      const likeStamp = card.querySelector('.stamp-like');
+      const nopeStamp = card.querySelector('.stamp-nope');
+      const pct = Math.min(Math.abs(currentX) / 100, 1);
+      if (currentX > 20) {
+        likeStamp.style.opacity = pct;
+        nopeStamp.style.opacity = 0;
+      } else if (currentX < -20) {
+        nopeStamp.style.opacity = pct;
+        likeStamp.style.opacity = 0;
+      } else {
+        likeStamp.style.opacity = 0;
+        nopeStamp.style.opacity = 0;
+      }
+    }
+
+    function onEnd() {
+      if (!isDragging) return;
+      isDragging = false;
+      card.style.cursor = 'grab';
+      const threshold = 100;
+      const likeStamp = card.querySelector('.stamp-like');
+      const nopeStamp = card.querySelector('.stamp-nope');
+      likeStamp.style.opacity = 0;
+      nopeStamp.style.opacity = 0;
+
+      if (Math.abs(currentX) > threshold) {
+        const dir = currentX > 0 ? 1 : -1;
+        flyOut(card, dir);
+      } else {
+        // Snap back
+        card.style.transition = 'transform 0.5s cubic-bezier(0.34,1.3,0.64,1)';
+        card.style.transform = 'translateY(0) scale(1) rotate(0deg)';
+      }
+      currentX = 0; currentY = 0;
+    }
+
+    card.addEventListener('mousedown', onStart);
+    document.addEventListener('mousemove', onMove);
+    document.addEventListener('mouseup', onEnd);
+    card.addEventListener('touchstart', onStart, {passive:true});
+    document.addEventListener('touchmove', onMove, {passive:true});
+    document.addEventListener('touchend', onEnd, {passive:true});
+  }
+
+  function flyOut(card, dir) {
+    card.style.transition = 'transform 0.5s cubic-bezier(0.4,0,0.2,1), opacity 0.4s ease';
+    card.style.transform = `translateX(${dir * 120}vw) rotate(${dir * 25}deg)`;
+    card.style.opacity = '0';
+    card.style.pointerEvents = 'none';
+    setTimeout(() => {
+      card.classList.add('gone');
+      card.style.display = 'none';
+      repositionStack();
+      updateCounter();
+      // Bind drag to new top card
+      const newTop = deck.querySelector('.t-card:not(.gone)');
+      if (newTop) bindDrag(newTop);
+    }, 480);
+  }
+
+  // Init: bind drag to first card, set positions
+  repositionStack();
+  updateCounter();
+  if (allCards.length > 0) bindDrag(allCards[0]);
+
+  // Store deck state for button controls
+  deck._flyOut = flyOut;
+  deck._repositionStack = repositionStack;
+  deck._updateCounter = updateCounter;
+  deck._deckId = deckId;
+  deck._emptyId = emptyId;
+  deck._counterId = counterId;
+}
+
+// Global swipe via buttons
+function swipeCard(deckId, emptyId, counterId, dir) {
+  const deck = document.getElementById(deckId);
+  const topCard = deck.querySelector('.t-card:not(.gone)');
+  if (!topCard) return;
+  deck._flyOut(topCard, dir === 'right' ? 1 : -1);
+}
+
+function resetDeck(deckId, emptyId, counterId) {
+  const deck = document.getElementById(deckId);
+  const empty = document.getElementById(emptyId);
+  empty.classList.remove('show');
+  deck.querySelectorAll('.t-card').forEach(c => {
+    c.classList.remove('gone');
+    c.style.display = '';
+    c.style.opacity = '';
+    c.style.transform = '';
+    c.style.pointerEvents = '';
+    c.style.transition = '';
+    c.querySelector('.stamp-like').style.opacity = 0;
+    c.querySelector('.stamp-nope').style.opacity = 0;
+  });
+  initDeck(deckId, emptyId, counterId);
+}
+
+// Init all decks
+initDeck('exp-deck','exp-empty','exp-count');
+initDeck('edu-deck','edu-empty','edu-count');
+initDeck('proj-deck','proj-empty','proj-count');
+initDeck('skill-deck','skill-empty','skill-count');
+initDeck('imp-deck','imp-empty','imp-count');
+
+// ─── Terminal ───
+const termLines=[
+  {t:'p',v:'whoami'},
+  {t:'o',v:'arbaj_shaikh  —  AI Architect & GenAI Engineer'},
+  {t:'p',v:'cat expertise.json'},
+  {t:'kv',k:'llm_systems',v:'"production-grade"'},
+  {t:'kv',k:'rag_architecture',v:'"enterprise-scale"'},
+  {t:'kv',k:'engineers_trained',v:'2300+'},
+  {t:'kv',k:'projects_led',v:'"100+"'},
+  {t:'p',v:'echo $STATUS'},
+  {t:'o',v:'✅  Open for strategic AI architecture engagements'},
+  {t:'p',v:'_'},
+];
+async function runTerm(){
+  const out=document.getElementById('termOut');
+  for(const l of termLines){
+    const s=document.createElement('span');s.className='tline';
+    let h='';
+    if(l.t==='p')h=`<span class="tp">❯ </span><span class="tc">${l.v}</span>`;
+    else if(l.t==='o')h=`<span class="to">${l.v}</span>`;
+    else h=`<span class="to">  </span><span class="tk">"${l.k}"</span><span class="to">: </span><span class="tv">${l.v}</span>`;
+    s.innerHTML=h;out.appendChild(s);
+    await new Promise(r=>setTimeout(r,l.t==='p'?160:100));
+  }
+  const c=document.createElement('span');c.className='tcur';out.lastElementChild.appendChild(c);
+}
+const tObs=new IntersectionObserver(e=>{if(e[0].isIntersecting){runTerm();tObs.disconnect();}},{threshold:.3});
+tObs.observe(document.getElementById('termOut'));
+</script>
+</body>
+</html>
